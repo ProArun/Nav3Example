@@ -3,6 +3,7 @@ package com.plcoding.nav3_guide.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +36,9 @@ fun TodoDetailScreen(
             .background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center
     ) {
-        Text(todo)
+        Column {
+            Text("Start Screen")
+            Text(todo)
+        }
     }
 }

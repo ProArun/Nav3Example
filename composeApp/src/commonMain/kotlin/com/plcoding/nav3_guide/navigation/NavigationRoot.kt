@@ -10,7 +10,9 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.plcoding.nav3_guide.screens.TodoDetailScreen
+import com.plcoding.nav3_guide.screens.TodoEndDetailScreen
 import com.plcoding.nav3_guide.screens.TodoListScreen
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
@@ -24,11 +26,13 @@ fun NavigationRoot(
                 polymorphic(NavKey::class) {
                     subclass(Route.TodoList::class, Route.TodoList.serializer())
                     subclass(Route.TodoDetail::class, Route.TodoDetail.serializer())
+                    subclass(Route.TodoEndDetail::class, Route.TodoEndDetail.serializer())
                 }
             }
         },
         Route.TodoList
     )
+
     NavDisplay(
         modifier = modifier,
         backStack = backStack,
@@ -41,8 +45,11 @@ fun NavigationRoot(
                 is Route.TodoList -> {
                     NavEntry(key) {
                         TodoListScreen(
-                            onTodoClick = {
+                            onStartTodoClick = {
                                 backStack.add(Route.TodoDetail(it))
+                            },
+                            onEndTodoClick = {
+                                backStack.add(Route.TodoEndDetail(it))
                             }
                         )
                     }
@@ -52,6 +59,11 @@ fun NavigationRoot(
                         TodoDetailScreen(
                             todo = key.todo
                         )
+                    }
+                }
+                is Route.TodoEndDetail ->{
+                    NavEntry(key){
+                        TodoEndDetailScreen(key.todo)
                     }
                 }
                 else -> error("Unknown NavKey: $key")
